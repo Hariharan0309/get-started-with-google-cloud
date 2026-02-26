@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Code Monkey to AI Orchestrator: The Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Chart Container specific styles as per requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Syntax Highlighting Mockup */
+        .code-keyword { color: #c678dd; }
+        .code-string { color: #98c379; }
+        .code-comment { color: #5c6370; font-style: italic; }
+        .code-function { color: #61afef; }
+        .code-number { color: #d19a66; }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 font-sans antialiased h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-stone-200 flex-none h-16 flex items-center justify-between px-6 shadow-sm z-10">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">
+                <i class="fa-solid fa-cloud"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold text-slate-900 leading-tight">Cloud AI Orchestration Roadmap</h1>
+                <p class="text-xs text-slate-500">Zero-Cost Technical Guide for Engineers</p>
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-4 text-sm text-slate-600">
+            <span><i class="fa-regular fa-clock mr-1"></i> Est. Time: 45 Mins</span>
+            <span><i class="fa-solid fa-tag mr-1"></i> Cost: $0 (Free Tier)</span>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="flex flex-1 overflow-hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-white border-r border-stone-200 flex flex-col hidden md:flex">
+            <div class="p-4 border-b border-stone-100">
+                <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">The Roadmap</h3>
+                <div class="h-1 bg-stone-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto p-2 space-y-1" id="nav-container">
+                <!-- Nav items injected by JS -->
+            </nav>
+            <div class="p-4 bg-stone-50 border-t border-stone-200 text-xs text-slate-500">
+                <p>Lead Magnet Guide</p>
+                <p class="mt-1 opacity-75">v1.0.0</p>
+            </div>
+        </aside>
+
+        <!-- Mobile Nav Toggle (Visible only on small screens) -->
+        <div class="md:hidden absolute bottom-4 right-4 z-50">
+            <button id="mobile-nav-toggle" class="bg-indigo-600 text-white p-3 rounded-full shadow-lg">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto relative bg-stone-50 scroll-smooth" id="main-content">
+            <div class="max-w-4xl mx-auto p-6 md:p-10 space-y-8" id="content-injector">
+                <!-- Dynamic Content injected here -->
+            </div>
+        </main>
+        
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // State Management
+        const state = {
+            currentStep: 0,
+            totalSteps: 5
+        };
+
+        // Data Store
+        const guideData = [
+            {
+                id: 'intro',
+                title: "The Reality Check",
+                icon: "fa-solid fa-bolt",
+                intro: "The landscape of software engineering is undergoing a seismic shift. This section analyzes why traditional coding roles are evolving into AI orchestration and establishes the Google Cloud ecosystem as your technical sandbox.",
+                content: `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800 mb-4">Why the Shift?</h2>
+                            <p class="text-slate-600 mb-4 leading-relaxed">
+                                Leaders like Sridhar Vembu and Dario Amodei have warned that traditional coding is evolving rapidly due to AI. The value proposition of a software engineer is moving from <strong>writing boilerplate syntax</strong> to <strong>orchestrating intelligent systems</strong>.
+                            </p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-700 text-sm"><strong>Automated Boilerplate:</strong> AI handles repetitive CRUD operations.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-700 text-sm"><strong>System Architecture:</strong> Focus shifts to connecting models, databases, and UIs.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-700 text-sm"><strong>Strategic Value:</strong> Engineers become architects of AI agents.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                            <h3 class="text-sm font-semibold text-slate-500 mb-4 text-center">Engineering Effort Distribution</h3>
+                            <div class="chart-container">
+                                <canvas id="effortChart"></canvas>
+                            </div>
+                            <p class="text-xs text-center text-slate-400 mt-2">Projection of high-value engineering tasks</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg">
+                        <p class="text-indigo-900 font-medium">Why Google Cloud?</p>
+                        <p class="text-indigo-700 text-sm mt-1">GCP offers the most cohesive ecosystem for this transition: Vertex AI for intelligence, Firebase for rapid deployment, and a generous Free Tier to experiment without risk.</p>
+                    </div>
+                `
+            },
+            {
+                id: 'sandbox',
+                title: "Claiming the Sandbox",
+                icon: "fa-solid fa-box-open",
+                intro: "Before we build, we must secure our environment. This step guides you through setting up a professional-grade cloud environment using Google Cloud's Free Tier credits.",
+                content: `
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-none w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">1</div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-slate-800">Navigate to Google Cloud</h3>
+                                <p class="text-slate-600 text-sm mb-2">Go to <a href="#" class="text-indigo-600 hover:underline">cloud.google.com</a> and sign in with your Google account.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="flex-none w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">2</div>
+                            <div class="flex-1">
+                                <h3 class="text-lg font-bold text-slate-800">Activate Free Tier</h3>
+                                <p class="text-slate-600 text-sm mb-3">Click "Get Started for Free" to activate the $300 credit. This requires a credit card for identity verification, but you will not be charged unless you manually upgrade.</p>
+                                
+                                <div class="bg-white border border-stone-200 rounded-lg p-4 shadow-sm">
+                                    <h4 class="font-bold text-slate-800 text-sm mb-2"><i class="fa-solid fa-list-ol text-indigo-500 mr-2"></i>Execution Path:</h4>
+                                    <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1 mb-3">
+                                        <li>Open the <strong>Navigation Menu</strong> (hamburger icon top-left).</li>
+                                        <li>Select <strong>Billing</strong> &gt; <strong>Manage Billing Accounts</strong>.</li>
+                                        <li>Click <strong>Create Account</strong> and follow the verification prompts.</li>
+                                        <li>Ensure your active project is linked to this new billing account.</li>
+                                    </ol>
+                                    <a href="https://cloud.google.com/billing/docs/how-to/manage-billing-account" target="_blank" class="text-indigo-600 hover:text-indigo-800 text-xs font-semibold flex items-center gap-1">
+                                        <i class="fa-solid fa-book"></i> Official GCP Billing Docs
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg flex items-start gap-3">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1"></i>
+                            <div>
+                                <h4 class="text-amber-800 font-bold text-sm">Critical Check</h4>
+                                <p class="text-amber-700 text-xs">Ensure a Billing Account is linked to your project. Without this, API calls to Vertex AI will fail.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'firebase',
+                title: "Frontend & Hosting",
+                icon: "fa-brands fa-google",
+                intro: "A backend AI agent needs a face. Instead of wrestling with local terminal environments, we will use Firebase Studio (Google's integrated cloud web environment) to build and deploy a production-ready site directly from your browser—zero local coding required.",
+                content: `
+                    <div class="space-y-8">
+                        <!-- Step 1 -->
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">1. Launch Firebase Studio</h3>
+                            <p class="text-slate-600 text-sm mb-3">Firebase Studio acts as a complete cloud-based development environment seamlessly integrated into the Firebase Console. It is perfect for generating and hosting web apps visually.</p>
+                            
+                            <div class="bg-white border border-stone-200 rounded-lg p-4 shadow-sm mb-6">
+                                <h4 class="font-bold text-slate-800 text-sm mb-2"><i class="fa-solid fa-list-ol text-indigo-500 mr-2"></i>Execution Path:</h4>
+                                <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1 mb-3">
+                                    <li>Navigate to <a href="https://console.firebase.google.com/" target="_blank" class="text-indigo-600 hover:underline">console.firebase.google.com</a> and sign in.</li>
+                                    <li>Select your newly created project (or click <strong>Add Project</strong> if you haven't yet).</li>
+                                    <li>In the left-hand <strong>Build</strong> menu, select <strong>Hosting</strong> and launch the <strong>Firebase Studio</strong> workspace.</li>
+                                    <li>Select a basic Web template (e.g., HTML/JS) to initialize your browser environment.</li>
+                                </ol>
+                                <a href="https://firebase.google.com/docs/hosting" target="_blank" class="text-indigo-600 hover:text-indigo-800 text-xs font-semibold flex items-center gap-1">
+                                    <i class="fa-solid fa-book"></i> Official Firebase Studio Docs
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">2. Generate the UI via AI</h3>
+                            <p class="text-slate-600 text-sm mb-3">You do not need to know HTML or CSS. We will leverage the studio's built-in Gemini AI agent to write the frontend interface for you.</p>
+
+                            <div class="bg-white border border-stone-200 rounded-lg p-4 shadow-sm mb-6">
+                                <h4 class="font-bold text-slate-800 text-sm mb-2"><i class="fa-solid fa-wand-magic-sparkles text-indigo-500 mr-2"></i>Execution Path:</h4>
+                                <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1 mb-3">
+                                    <li>In the Firebase Studio sidebar, click the <strong>Gemini AI icon</strong>.</li>
+                                    <li>Prompt the AI: <em>"Create a modern, dark-themed single-page portfolio with a chat interface in the center."</em></li>
+                                    <li>Click <strong>Insert into file</strong> (targeting your generated index.html) to instantly apply the code.</li>
+                                    <li>Review the UI in the real-time preview panel on the right side of your browser.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">3. One-Click Cloud Deploy</h3>
+                            <p class="text-slate-600 text-sm mb-3">Deploy your AI-generated app to Google's global CDN using the built-in deployment pipeline—completely bypassing the command-line interface.</p>
+                            
+                            <div class="bg-white border border-stone-200 rounded-lg p-4 shadow-sm">
+                                <h4 class="font-bold text-slate-800 text-sm mb-2"><i class="fa-solid fa-cloud-arrow-up text-indigo-500 mr-2"></i>Execution Path:</h4>
+                                <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1 mb-3">
+                                    <li>Click the <strong>Publish</strong> or <strong>Deploy</strong> button in the top right corner of Firebase Studio.</li>
+                                    <li>Select <strong>Firebase Hosting</strong> as your target.</li>
+                                    <li>Approve the automated build and deployment process.</li>
+                                    <li>Wait a few seconds for the global CDN propagation to complete.</li>
+                                </ol>
+                                
+                                <div class="bg-slate-900 rounded-lg p-4 font-mono text-sm text-slate-300 mt-4 border border-slate-700">
+                                    <div class="text-slate-400 mb-2">Expected Studio Output:</div>
+                                    <div class="text-blue-400">=== Initializing Firebase deployment pipeline...</div>
+                                    <div class="text-slate-300">Packaging application bundle</div>
+                                    <div class="text-slate-300">Uploading files to global edge network</div>
+                                    <div class="text-green-400">✔  Deploy complete!</div>
+                                    <br>
+                                    <div class="text-indigo-400 font-bold">Live URL: https://your-project-id.web.app</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'adk-masterclass',
+                title: "Mastering the ADK",
+                icon: "fa-brands fa-youtube",
+                intro: "Building robust, reasoning AI agents requires more than just copying isolated code snippets. To truly master the backend architecture and the Agent Development Kit (ADK), follow this comprehensive video masterclass.",
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                <i class="fa-brands fa-youtube text-red-600 text-xl"></i> ADK Masterclass Playlist
+                            </h3>
+                            
+                            <!-- Custom Stylized Video Link Card (Bypasses iframe restrictions) -->
+                            <a href="https://youtube.com/playlist?list=PLJs-P3kwnfBtaPSRFhNWMcFbPU4lqrZWv&si=fmg1Hwa6o6J7gZ50" target="_blank" class="block relative w-full aspect-video rounded-xl overflow-hidden shadow-md bg-slate-900 border border-slate-700 group cursor-pointer hover:shadow-xl transition-all duration-300">
+                                <!-- Abstract Background Design -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-indigo-900 via-slate-900 to-black opacity-90 group-hover:opacity-100 transition-opacity"></div>
+                                <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')]"></div>
+                                
+                                <!-- Play Button and Text -->
+                                <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                                    <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center text-white mb-4 shadow-lg group-hover:scale-110 group-hover:bg-red-500 transition-all duration-300">
+                                        <i class="fa-solid fa-play text-2xl ml-1"></i>
+                                    </div>
+                                    <h4 class="text-white font-bold text-xl md:text-2xl mb-1 tracking-tight">Mastering the ADK</h4>
+                                    <p class="text-indigo-300 text-sm md:text-base font-medium mb-5">Full Video Masterclass Series</p>
+                                    
+                                    <span class="inline-flex items-center gap-2 bg-white/10 text-white backdrop-blur-md px-5 py-2 rounded-full text-sm font-semibold border border-white/20 group-hover:bg-white/20 transition-colors">
+                                        Watch on YouTube <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </span>
+                                </div>
+                            </a>
+                            
+                            <div class="mt-6">
+                                <h4 class="font-bold text-slate-800 text-sm mb-2">What you will learn in this series:</h4>
+                                <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600">
+                                    <li class="flex items-start gap-2 bg-stone-50 p-2 rounded border border-stone-100">
+                                        <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                        <span>GCP Architecture & Environment Setup</span>
+                                    </li>
+                                    <li class="flex items-start gap-2 bg-stone-50 p-2 rounded border border-stone-100">
+                                        <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                        <span>Connecting Vertex AI APIs natively</span>
+                                    </li>
+                                    <li class="flex items-start gap-2 bg-stone-50 p-2 rounded border border-stone-100">
+                                        <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                        <span>Building advanced reasoning loops</span>
+                                    </li>
+                                    <li class="flex items-start gap-2 bg-stone-50 p-2 rounded border border-stone-100">
+                                        <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                                        <span>Deploying your production agent</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'next',
+                title: "Next Steps",
+                icon: "fa-solid fa-forward",
+                intro: "You have built the infrastructure and the brain. Now you must connect them and scale. Here is your immediate trajectory for growth.",
+                content: `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 hover:border-indigo-300 transition-colors">
+                            <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-flask"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 mb-2">Test Robustness</h3>
+                            <p class="text-sm text-slate-600">Challenge your agent with edge cases. Use the <strong>Vertex AI Evaluation</strong> tools to measure accuracy and hallucination rates.</p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 hover:border-indigo-300 transition-colors">
+                            <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-plug"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 mb-2">Connect Frontend</h3>
+                            <p class="text-sm text-slate-600">Wrap your Python agent in a <strong>Cloud Function</strong> and call it from your Firebase JS frontend using standard <code>fetch()</code>.</p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 hover:border-indigo-300 transition-colors">
+                            <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 mb-2">Build Tools</h3>
+                            <p class="text-sm text-slate-600">Upgrade the agent. Give it access to tools like <strong>Google Search Grounding</strong> or SQL Databases to perform real actions.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-slate-800 text-white p-6 rounded-xl text-center">
+                        <h3 class="text-xl font-bold mb-2">Ready to Deploy?</h3>
+                        <p class="text-slate-300 mb-4">Your portfolio is the single most important asset in the AI era.</p>
+                        <button onclick="window.open('https://console.firebase.google.com/', '_blank')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded-lg shadow-lg transition-transform transform hover:scale-105">
+                            Launch Firebase Console
+                        </button>
+                    </div>
+                `
+            }
+        ];
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            initNav();
+            renderStep(0);
+            
+            // Mobile toggle
+            document.getElementById('mobile-nav-toggle').addEventListener('click', () => {
+                const sidebar = document.querySelector('aside');
+                sidebar.classList.toggle('hidden');
+                sidebar.classList.toggle('fixed');
+                sidebar.classList.toggle('inset-0');
+                sidebar.classList.toggle('z-40');
+                sidebar.classList.toggle('bg-white');
+            });
+        });
+
+        function initNav() {
+            const container = document.getElementById('nav-container');
+            container.innerHTML = '';
+            
+            guideData.forEach((step, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-lg transition-colors text-left ${index === state.currentStep ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-stone-50'}`;
+                btn.onclick = () => {
+                    renderStep(index);
+                    // On mobile, hide nav after click
+                    if(window.innerWidth < 768) {
+                        document.querySelector('aside').classList.add('hidden');
+                    }
+                };
+                
+                btn.innerHTML = `
+                    <i class="${step.icon} w-5 text-center ${index === state.currentStep ? 'text-indigo-600' : 'text-slate-400'}"></i>
+                    <span>${step.title}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderStep(index) {
+            state.currentStep = index;
+            const data = guideData[index];
+            
+            // Update Progress Bar
+            const progress = ((index + 1) / state.totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            
+            // Update Nav Styles
+            initNav(); // Re-render to update active class
+
+            // Inject Content
+            const contentContainer = document.getElementById('content-injector');
+            
+            // Animation reset
+            contentContainer.style.opacity = '0';
+            contentContainer.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                contentContainer.innerHTML = `
+                    <div class="mb-6">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-2">${data.title}</h2>
+                        <p class="text-lg text-slate-500 leading-relaxed">${data.intro}</p>
+                    </div>
+                    <div class="bg-white p-0 md:p-6 md:shadow-sm md:border md:border-stone-200 md:rounded-xl">
+                        ${data.content}
+                    </div>
+                    
+                    <div class="flex justify-between mt-8 pt-4 border-t border-stone-200">
+                        <button onclick="prevStep()" class="px-4 py-2 rounded text-slate-600 hover:text-indigo-600 font-medium ${index === 0 ? 'invisible' : ''}">
+                            <i class="fa-solid fa-arrow-left mr-2"></i> Previous
+                        </button>
+                        <button onclick="nextStep()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-medium shadow-sm ${index === state.totalSteps - 1 ? 'hidden' : ''}">
+                            Next Step <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                `;
+
+                // Render Chart if on first step
+                if (index === 0) {
+                    renderChart();
+                }
+
+                // Fade in
+                contentContainer.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                contentContainer.style.opacity = '1';
+                contentContainer.style.transform = 'translateY(0)';
+            }, 100);
+            
+            // Scroll to top
+            document.getElementById('main-content').scrollTop = 0;
+        }
+
+        function nextStep() {
+            if (state.currentStep < state.totalSteps - 1) {
+                renderStep(state.currentStep + 1);
+            }
+        }
+
+        function prevStep() {
+            if (state.currentStep > 0) {
+                renderStep(state.currentStep - 1);
+            }
+        }
+
+        // Chart Rendering Logic
+        function renderChart() {
+            const ctx = document.getElementById('effortChart');
+            if (!ctx) return;
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Boilerplate/CRUD Coding', 'Architecture & Orchestration', 'Strategic Logic'],
+                    datasets: [{
+                        label: 'Traditional Dev',
+                        data: [70, 20, 10],
+                        backgroundColor: ['#cbd5e1', '#94a3b8', '#64748b'],
+                        borderWidth: 0
+                    },
+                    {
+                        label: 'AI Orchestrator',
+                        data: [10, 50, 40],
+                        backgroundColor: ['#e0e7ff', '#818cf8', '#4f46e5'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: {
+                                    family: "'ui-sans-serif', 'system-ui', 'sans-serif'",
+                                    size: 11
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Role Shift: Traditional vs. AI Era',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ": " + context.raw + "%";
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%',
+                }
+            });
+        }
+
+    </script>
+</body>
+</html>
